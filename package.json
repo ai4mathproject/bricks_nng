@@ -14,9 +14,10 @@
     "prestart": "npm run build",
     "start": "node scripts/serve.mjs",
     "test": "node --test test/course.test.mjs",
-    "test:wasm": "npm run runtime && node test/wasm.mjs"
+    "test:wasm": "npm run runtime && node test/wasm.mjs",
+    "translations:import": "node scripts/import-course-text.mjs"
   },
   "dependencies": {
-    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/cea21db6f05a1c35dd1875e74e3e96ae3873f2d3"
+    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/7480dbf3157132b2d4fe12518309af003240f73c"
   }
 }
