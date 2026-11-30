@@ -1,0 +1,7 @@
+# Natural Number Game translations
+
+English is the source language. The pinned upstream game also supplies German, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian and Chinese catalogs. The bundled resources preserve their original title, explanation and hint text where available. A missing translation falls back to the English entry. Fields marked for translation review retain that status in the source notes.
+
+The engine reads `data/structure.json` plus the selected locale JSON. The structure records each level's world, reference text keys, hint anchors and theorem inventory. Locale files contain a `text` dictionary and a `review` list. Keep Lean identifiers and references intact when editing a translation.
+
+These resources are adapted from Kevin Buzzard, Jon Eugster and the NNG4 contributors. [Original translation catalogs and translator credits](https://github.com/leanprover-community/NNG4/tree/6dfc8b9a46b1e6d7bf928b0e1c8fe86d9f377e37/.i18n) · [Apache-2.0 license](../../course/LICENSE-NNG4)

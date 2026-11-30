@@ -1,0 +1,22 @@
+{
+  "name": "bricks_nng",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Natural Number Game course for the browser-based Lean 4 Bricks engine",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "runtime": "node node_modules/lean4bricks/scripts/fetch-runtime.mjs",
+    "build": "npm run runtime && node node_modules/lean4bricks/scripts/build-static.mjs --game .",
+    "prestart": "npm run build",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test test/course.test.mjs",
+    "test:wasm": "npm run runtime && node test/wasm.mjs"
+  },
+  "dependencies": {
+    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/8f175e7f77defdeabe68dce7149eaa610ef9faac"
+  }
+}
