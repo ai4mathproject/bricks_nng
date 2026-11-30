@@ -17,6 +17,6 @@
     "test:wasm": "npm run runtime && node test/wasm.mjs"
   },
   "dependencies": {
-    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/8f175e7f77defdeabe68dce7149eaa610ef9faac"
+    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/cea21db6f05a1c35dd1875e74e3e96ae3873f2d3"
   }
 }
