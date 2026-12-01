@@ -19,7 +19,7 @@ Open [the local game](http://127.0.0.1:4176/). The initial build fetches and ver
 
 The [course entry point](course/levels.js) defines the tutorial and imports the remaining worlds. For example, `tutorial-2` includes the fixed Lean theorem, available blocks, hints, and passing and failing proof fixtures. Keep a level's ID when revising it so its links and local progress remain valid.
 
-English is the upstream source language. The German, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian, and Chinese catalogs carry the upstream translations. Studio-authored Chinese guidance is also included. [Translation layout and credits](i18n/courses/README.md)
+English is the upstream source language. The German, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian, and Chinese catalogs carry the upstream translations. The Chinese edition includes revised lesson text, hints, and reference notes. The original translations remain available for comparison. [Translation layout and credits](i18n/courses/README.md)
 
 ```sh
 npm test

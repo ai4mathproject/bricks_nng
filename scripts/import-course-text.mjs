@@ -14,7 +14,8 @@ for (const name of await readdir(upstream)) {
   const data = await read(name);
   const text = Object.fromEntries(Object.entries(data.text).filter(([key])=>groups.has(key.split('.')[0])));
   const readings = Object.fromEntries(Object.entries(data.readings || {}).filter(([key])=>groups.has(key.split('.')[0])));
+  const editorial = Object.fromEntries(Object.entries(data.editorial || {}).filter(([key])=>groups.has(key.split('.')[0])));
   await save(name,{text,review:(data.review || []).filter(key=>Object.hasOwn(text,key)),
-    ...(Object.keys(readings).length ? {readings} : {})});
+    ...(Object.keys(readings).length ? {readings} : {}), ...(Object.keys(editorial).length ? {editorial} : {})});
 }
 console.log('Updated the nine NNG course dictionaries from the pinned engine.');

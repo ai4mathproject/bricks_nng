@@ -6,4 +6,6 @@ The engine reads `data/structure.json` plus the selected locale JSON. The struct
 
 The optional `readings` dictionary supplies course-authored translations for the inline lesson reader. It fills nine missing Chinese introductions, including the first three tutorial levels. Original notes keep the upstream text and its fallback language.
 
+The `editorial` dictionary holds the course's revised Chinese lesson materials and reference entries. During play these take precedence over the upstream `text`. In the lesson notes, **对照上游原译** opens the archived version, with its original translations and review flags. Running the translation importer copies both versions from the pinned engine.
+
 These resources are adapted from Kevin Buzzard, Jon Eugster and the NNG4 contributors. [Original translation catalogs and translator credits](https://github.com/leanprover-community/NNG4/tree/6dfc8b9a46b1e6d7bf928b0e1c8fe86d9f377e37/.i18n) · [Apache-2.0 license](../../course/LICENSE-NNG4)
