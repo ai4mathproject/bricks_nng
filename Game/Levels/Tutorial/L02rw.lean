@@ -20,7 +20,7 @@ def level02 : Level where
     ("en", "Find the part that differs on the two sides. What does the hypothesis h say y equals?")
   ]
   teachingIntro := [
-    ("zh", "要证明 `2 * y = 2 * (x + 7)`，先比较乘号右边的部分。假设 `h : y = x + 7` 给出了两者之间的等式。在「改写」积木中选 `h`，或者输入 `rw [h]`，就能把左边的 `y` 换成 `x + 7`。这一步之后等号两边完全相同，Lean 会自动完成证明。"),
+    ("zh", "要证明 `2 * y = 2 * (x + 7)`，先比较乘号右边的部分。假设 `h : y = x + 7` 给出了两者之间的等式。用「改写」选择 `h`，或者输入 `rw [h]`，就能把左边的 `y` 换成 `x + 7`。这一步之后等号两边完全相同，Lean 会自动完成证明。"),
     ("en", "The goal is `2 * y = 2 * (x + 7)`. The hypothesis `h : y = x + 7` lets you replace the `y` on the left with `x + 7`. Choose `h` in the Rewrite block, or enter `rw [h]`. Both sides now read `2 * (x + 7)`, so Lean closes the goal in this one step."),
     ("de", "Das Ziel ist `2 * y = 2 * (x + 7)`. Mit der Annahme `h : y = x + 7` kannst du links `y` durch `x + 7` ersetzen. Wähle `h` im Umschreibeblock oder gib `rw [h]` ein. Danach sind beide Seiten gleich und Lean schließt das Ziel."),
     ("fr", "Le but est `2 * y = 2 * (x + 7)`. L’hypothèse `h : y = x + 7` permet de remplacer `y` à gauche par `x + 7`. Choisis `h` dans le bloc de réécriture ou saisis `rw [h]`. Les deux membres sont alors identiques et Lean clôt le but."),
@@ -37,7 +37,7 @@ def level02 : Level where
   ]
   hints := #[
     help "stage" "目标左边含有 y。找一条左边正好是 y 的已知等式。",
-    help "toolbox" "在「改写」积木中选 h，对应的代码是 rw [h]。",
+    help "toolbox" "用「改写」选择 h，对应的代码是 rw [h]。",
     onError "workspace" "看一看要替换的是 y 还是 x + 7，再决定使用 h 的方向。"
   ]
   conclusion := "用 h 改写后，等号两边完全相同。这一关的 rw 会自动完成证明。"

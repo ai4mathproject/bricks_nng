@@ -48,7 +48,7 @@ def level08 : Level where
     ]
   ]
   hints := #[
-    help "toolbox" "选「改写指定位置」积木。这一关预设改写第 2 处。",
+    help "toolbox" "选「改写指定位置」。这一关预设改写第 2 处。",
     help "workspace" "右加数写成后继后，使用 add_succ，看看里面又出现了哪道加法。",
     help "stage" "把两边都写成后继的形式，再比较里面的数。",
     onError "stage" "如果左边还含有加法，看一看右加数能否写成零或后继。"

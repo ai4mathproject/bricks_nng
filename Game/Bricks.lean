@@ -36,7 +36,7 @@ def nngRepeatRewrite (options : Array Choice) : Brick :=
   {id := "nng-repeat-rw", label := "反复改写", code := "repeat rw {arg}", args := some options}
 
 def nngExact (options : Array Choice) : Brick :=
-  {id := "nng-exact", label := "给出证明", code := "exact {arg}", args := some options}
+  {id := "nng-exact", label := "恰好就是", code := "exact {arg}", args := some options}
 
 def nngApply (options : Array Choice) : Brick :=
   {id := "nng-apply", label := "应用定理", code := "apply {arg}", args := some options}
@@ -54,7 +54,7 @@ def obtainEvidence (options : Array Choice) : Brick :=
   {id := "obtain-arg", label := "取出对象和证明", code := "obtain {arg}", args := some options}
 
 def giveProof (options : Array Choice) : Brick :=
-  {id := "exact-arg", label := "给出证明", code := "exact {arg}", args := some options}
+  {id := "exact-arg", label := "恰好就是", code := "exact {arg}", args := some options}
 
 def exchange (options : Array Choice) : Brick :=
   {id := "symm-arg", label := "交换两边", code := "symm {arg}", args := some options}

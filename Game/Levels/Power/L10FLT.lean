@@ -37,7 +37,7 @@ def level10 : Level where
   ]
   hints := #[
     help "stage" "先读懂底数和指数的限制，再看看目标里的 ≠ 表示什么。" (some "text"),
-    help "toolbox" "要查看原作的结局，可使用「剧情彩蛋」积木或输入 xyzzy。" (some "focus"),
+    help "toolbox" "要查看原作的结局，可使用「剧情彩蛋」或输入 xyzzy。" (some "focus"),
     onError "workspace" "先读懂底数和指数的限制，再看看目标里的 ≠ 表示什么。" (some "text")
   ]
   conclusion := "你读完了费马大定理的陈述。xyzzy 调用了本关为剧情设置的假设，记录的是彩蛋完成。"

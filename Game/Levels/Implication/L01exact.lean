@@ -29,7 +29,7 @@ def level01 : Level where
   ]
   hints := #[
     help "stage" "先比较两个等式的左右两边，再看相应假设的名字。" (some "text"),
-    help "toolbox" "选「给出证明」时，填入你要引用的假设名。" (some "focus"),
+    help "toolbox" "选「恰好就是」时，填入你要引用的假设名。" (some "focus"),
     onError "workspace" "先比较两个等式的左右两边，再看相应假设的名字。" (some "text")
   ]
   conclusion := "只要一个假设所陈述的命题与目标一致，就可以把这个假设交给 exact。"

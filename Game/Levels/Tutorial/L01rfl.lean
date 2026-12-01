@@ -26,7 +26,7 @@ def level01 : Level where
   ]
   hints := #[
     help "stage" "两边都是先用 37 乘 x，再加 q。",
-    help "toolbox" "两边完全相同时，可以选「自反」积木，或在代码中写 rfl。",
+    help "toolbox" "两边完全相同时，可以选「自反」，或在代码中写 rfl。",
     onError "stage" "比较等号两边的运算和字母。它们完全相同时，再用 rfl 收尾。"
   ]
   conclusion := "无论 x 和 q 取什么值，等号两边写的都是同一个式子。这个性质叫等式的自反性。"
