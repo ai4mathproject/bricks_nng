@@ -15,6 +15,12 @@ try {
     const result = await check(level,serializeSteps(steps),undefined,{steps:steps.map(s => s.text)});
     assert.equal(result.completion, level.storyAxiom ? 'story' : 'proof',level.id);
     count++;
+    for (const [command, initialCases] of Object.entries(level.inductionExamples || {})) {
+      const example = await check(level,command);
+      assert.ok(example.incomplete, level.id + ': ' + command);
+      assert.deepEqual(example.goalStates,initialCases,level.id + ': ' + command);
+      count++;
+    }
     for (const [kind, samples] of Object.entries(level.fixtures)) for (const source of samples) {
       const judged = await check(level,source);
       assert.equal(judged.ok,kind === 'valid',level.id + ' ' + source + '\n' + JSON.stringify(judged.diagnostics));

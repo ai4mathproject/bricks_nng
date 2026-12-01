@@ -4,4 +4,6 @@ English is the source language. The pinned upstream game also supplies German, F
 
 The engine reads `data/structure.json` plus the selected locale JSON. The structure records each level's world, reference text keys, hint anchors and theorem inventory. Locale files contain a `text` dictionary and a `review` list. Keep Lean identifiers and references intact when editing a translation.
 
+The optional `readings` dictionary supplies course-authored translations for the inline lesson reader. It fills nine missing Chinese introductions, including the first three tutorial levels. Original notes keep the upstream text and its fallback language.
+
 These resources are adapted from Kevin Buzzard, Jon Eugster and the NNG4 contributors. [Original translation catalogs and translator credits](https://github.com/leanprover-community/NNG4/tree/6dfc8b9a46b1e6d7bf928b0e1c8fe86d9f377e37/.i18n) · [Apache-2.0 license](../../course/LICENSE-NNG4)
