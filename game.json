@@ -1,4 +1,8 @@
 {
   "id": "bricks_nng",
-  "title": "Natural Number Game"
+  "title": "Natural Number Game",
+  "leanCourse": {
+    "module": "Game.Course",
+    "declaration": "NNG.game"
+  }
 }

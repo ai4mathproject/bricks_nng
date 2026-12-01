@@ -10,7 +10,7 @@
 
 ## 本地试玩
 
-使用 Node.js 24 或更新版本。
+构建需要 Node.js 24 或更新版本，以及安装好的 elan。Lake 会按 `lean-toolchain` 使用对应版本的 Lean。在线试玩只需浏览器。
 
 ```sh
 npm ci
@@ -21,10 +21,10 @@ npm start
 
 ## 修改课程
 
-1. 从 [course/levels.js](course/levels.js) 开始。教程世界直接在此定义，加法和乘法分别位于 [addition.js](course/addition.js) 和 [multiplication.js](course/multiplication.js)。后六个世界布置在 [nng-middle](course/nng-middle/) 和 [nng-late](course/nng-late/)。
-2. 例如修改第 2 关时，找到 `tutorial-2` 的 `theoremHeader`、工具箱 `blocks`、提示 `hints` 以及正反样例 `fixtures`。保留已有的关卡 ID，便于旧链接和学习进度继续使用。
-3. 原作的多语标题、介绍、参考提示和条目由 [翻译目录](i18n/courses/) 提供。按相应键更新翻译，Lean 变量和定理名保持原样。
-4. 运行以下校验。第一项逐关检查清单、积木覆盖和九套翻译；第二项用真正的 Wasm 验证每关可拼出的参考证明和代码正反例。
+1. 在 [Game/Levels](Game/Levels) 中选择关卡。每关都是一个 Lean 文件。例如，[教程第 2 关](Game/Levels/Tutorial/L02rw.lean) 的 `challenge%` 写着待证命题和参考证明 `rw [h]`。`blocks` 决定能用哪些积木，`hints` 指定提示的时机和位置，`fixtures` 提供其他正确解法和应当失败的例子。
+2. 新增关卡时，将它导入所属的[世界](Game/Worlds)，并加入该世界的 `levels`。整个课程和世界先修关系从 [Game/Course.lean](Game/Course.lean) 汇总。修改已有题目时保留关卡 ID，以便玩家继续使用旧网址和草稿。
+3. [Game/Library.lean](Game/Library.lean) 声明定理、定义、首次出现的位置和各关的可用清单。[Game/Readings.lean](Game/Readings.lean) 编写数学概念讲解。[Game/Environment.lean](Game/Environment.lean) 组织各关的 Lean 环境，也可以用 `Env.theoremFrom` 在后续关卡中引用前一关的参考证明。原作的译文与校订文本保存在[翻译目录](i18n/courses/)。
+4. `npm run course:build` 用 Lean 生成网页所需的课程数据。下面两项检查会自动先导出课程。第一项核对顺序、积木和译本，第二项在各关的真实环境里用浏览器同款 Wasm 核验全部参考解、反例和归纳示例。
 
 ```sh
 npm test

@@ -9,6 +9,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "course:build": "node node_modules/lean4bricks/scripts/export-course.mjs .",
+    "pretest": "npm run course:build",
+    "pretest:wasm": "npm run course:build",
     "runtime": "node node_modules/lean4bricks/scripts/fetch-runtime.mjs",
     "build": "npm run runtime && node node_modules/lean4bricks/scripts/build-static.mjs --game .",
     "prestart": "npm run build",
@@ -18,6 +21,6 @@
     "translations:import": "node scripts/import-course-text.mjs"
   },
   "dependencies": {
-    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/f811ee0376339415126d3e6bd728589bb76f0a9a"
+    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/d5d216b0e38c14c0771b97acfc1cfbb289404ff3"
   }
 }

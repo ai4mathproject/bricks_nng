@@ -18,6 +18,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
       - run: npm test
       - run: npm run test:wasm
       - run: npm run build

@@ -6,7 +6,7 @@ This repository contains all **79 exercises in the nine published worlds** of th
 
 ## Run locally
 
-Install Node.js 24 or later, then run:
+Install Node.js 24 or later and elan, then run:
 
 ```sh
 npm ci
@@ -17,7 +17,11 @@ Open [the local game](http://127.0.0.1:4176/). The initial build fetches and ver
 
 ## Author a level
 
-The [course entry point](course/levels.js) defines the tutorial and imports the remaining worlds. For example, `tutorial-2` includes the fixed Lean theorem, available blocks, hints, and passing and failing proof fixtures. Keep a level's ID when revising it so its links and local progress remain valid.
+Each of the [79 levels](Game/Levels) is a Lean module. For example, [Tutorial 2](Game/Levels/Tutorial/L02rw.lean) uses `challenge%` to declare the theorem and its reference proof. Edit `blocks` for the palette and `hints` for the teaching prompts. `fixtures.valid` supplies alternative proofs. Keep the ID when revising a level to preserve its link and saved progress.
+
+Register a new module in its [world](Game/Worlds), then include the world in [Game/Course.lean](Game/Course.lean). [Game/Library.lean](Game/Library.lean) declares which definitions and theorems each level offers. The [environment](Game/Environment.lean) can reuse an earlier level's proof as a named theorem. The [readings](Game/Readings.lean) supply the mathematical introductions.
+
+`npm run course:build` exports the typed course with Lake. `npm test` checks its structure. `npm run test:wasm` checks the proofs and induction examples in their actual browser environments. Native Lean is needed to build the game; the published site is entirely static.
 
 English is the upstream source language. The German, French, Italian, Korean, Brazilian Portuguese, Russian, Ukrainian, and Chinese catalogs carry the upstream translations. The Chinese edition includes revised lesson text, hints, and reference notes. The original translations remain available for comparison. [Translation layout and credits](i18n/courses/README.md)
 
