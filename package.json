@@ -18,6 +18,6 @@
     "translations:import": "node scripts/import-course-text.mjs"
   },
   "dependencies": {
-    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/5237444926f8c786e4d6628614bd0aa2ac023580"
+    "lean4bricks": "https://codeload.github.com/ai4mathproject/lean4bricks/tar.gz/ecb6d4c6440b280076f4eb5c3a8ffb609c8e5ed9"
   }
 }
