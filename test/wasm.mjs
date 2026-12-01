@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { levels } from '../course/levels.js';
 import { createNodeChecker } from 'lean4bricks/scripts/lean-node.mjs';
+import { verifySmallStack } from 'lean4bricks/test/small-stack-wasm.mjs';
 import { makeProofChecker } from 'lean4bricks/proof.js';
 import { blocksFromSource, serializeSteps } from 'lean4bricks/ui/model.js';
 
@@ -30,3 +31,5 @@ try {
   }
   console.log(levels.length + ' levels, ' + count + ' Wasm checks passed.');
 } finally { await checker.dispose(); }
+
+await verifySmallStack(levels.find(level => level.id === 'tutorial-1'));
