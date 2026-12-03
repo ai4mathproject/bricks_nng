@@ -30,6 +30,11 @@ def level01 : Level where
     onError "stage" "比较等号两边的运算和字母。它们完全相同时，再用 rfl 收尾。"
   ]
   conclusion := "无论 x 和 q 取什么值，等号两边写的都是同一个式子。这个性质叫等式的自反性。"
+  tacticExamples := #[
+    tacticStep "rfl" #[]
+      "相同的 `37 * x + q` 写在等号两边，`x` 和 `q` 都可以保持未知。"
+      "Both sides already read `37 * x + q`. Neither variable needs a value."
+  ]
   fixtures := {
     valid := #[
       "exact Eq.refl _"

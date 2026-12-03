@@ -32,6 +32,11 @@ def level08 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "decide 计算了这个等式的判定结果，并给出了 Lean 可以核验的证明。"
+  tacticExamples := #[
+    tacticStep "decide" #[]
+      "两个具体数的相等性可以计算。`decide` 用本课程的相等判定得到证明。"
+      "Equality of these two concrete numbers is computable. `decide` uses the course’s equality decision procedure."
+  ]
   fixtures := {
     invalid := #["skip", "exact True.intro"]
   }

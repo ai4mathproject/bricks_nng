@@ -38,6 +38,16 @@ def level01 : Level where
     onError "workspace" "回到这一步之前，看看当时要证的是什么。如果正在改写，检查规则要替换的那一边是否出现在目标里。" (some "text")
   ]
   conclusion := "add_zero 和 zero_add 分别消去右边和左边的零。"
+  solutions := #[
+    proofRoute "在两个分支里改写" "Rewrite in the two cases"
+      "在后继情形中，先用 `add_succ` 露出较小的和，再用归纳假设 `hd` 改写它。"
+      "In the successor case, `add_succ` exposes the smaller sum. Rewriting that sum with `hd` finishes the inductive step.",
+    proofRoute "把归纳假设放进 succ" "Lift the induction hypothesis"
+      "`congrArg succ hd` 把较小数的等式提升到后继。`MyNat.rec` 把零情形和这个递推步骤拼成对任意 `n` 的证明。"
+      "`congrArg succ hd` lifts the smaller equality to successors. The recursor assembles the zero proof and this step into a proof for every `n`." (steps% by
+        exact MyNat.rec (motive := fun k => 0 + k = k) (add_zero 0)
+          (fun d hd => (add_succ 0 d).trans (congrArg succ hd)) n)
+  ]
   fixtures := {
     invalid := #["skip"]
   }

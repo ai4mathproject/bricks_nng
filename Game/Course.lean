@@ -7,6 +7,7 @@ import Game.Worlds.AdvAddition
 import Game.Worlds.LessOrEqual
 import Game.Worlds.AdvMultiplication
 import Game.Worlds.Algorithm
+import Game.Worlds.Workshop
 import Game.Library
 import Game.Readings
 
@@ -19,9 +20,9 @@ def game : Course where
   language := "zh"
   sourceUrl := some "https://adam.math.hhu.de/api/data/leanprover-community/nng4/game"
   library := some NNG.library
-  worlds := #[
+  worlds := (#[
     Tutorial.world, Addition.world, Multiplication.world, Power.world,
     Implication.world, AdvAddition.world, LessOrEqual.world, AdvMultiplication.world, Algorithm.world
-  ].map assignWorldReadings
+  ].map assignWorldReadings).push Workshop.world
 
 end NNG

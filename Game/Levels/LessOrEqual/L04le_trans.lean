@@ -38,6 +38,11 @@ def level04 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "把从 x 到 y 的差值与从 y 到 z 的差值相加，就得到从 x 到 z 的差值。"
+  tacticExamples := #[
+    tacticStep "obtain ⟨a, ha⟩ := hxy" #["x ≤ z"]
+      "目标仍是 `x ≤ z`。现在手里有差值 `a`，以及等式 `ha : y = x + a`。"
+      "The target is still `x ≤ z`. You now have a difference `a` and an equation `ha : y = x + a`."
+  ]
   fixtures := {
     invalid := #["skip", "exact True.intro"]
   }

@@ -33,6 +33,11 @@ def level01 : Level where
     onError "workspace" "先比较两个等式的左右两边，再看相应假设的名字。" (some "text")
   ]
   conclusion := "只要一个假设所陈述的命题与目标一致，就可以把这个假设交给 exact。"
+  tacticExamples := #[
+    tacticStep "exact h1" #[]
+      "`h1` 右边的类型与目标逐字吻合。`exact` 把这个证明交给 Lean。"
+      "The type after `h1` matches the goal. `exact` supplies that evidence to Lean."
+  ]
   fixtures := {
     invalid := #["skip", "rfl", "exact h2"]
   }

@@ -38,6 +38,20 @@ def level07 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "若 P 或 Q 成立，那么 Q 或 P 也成立。两个分支分别给出的证明共同完成了这一点。"
+  tacticExamples := #[
+    tacticStep "cases h with hx hy" #["y = 42 ∨ x = 37", "y = 42 ∨ x = 37"]
+      "两个目标看起来相同。第一个分支多了 `hx : x = 37`，第二个多了 `hy : y = 42`。"
+      "The targets look identical. The first context has `hx : x = 37`, while the second has `hy : y = 42`."
+  ]
+  solutions := #[
+    proofRoute "分情况选择一边" "Pick a side in each case"
+      "原来左边的假设能证明新目标的右边，原来右边的假设能证明新目标的左边。"
+      "A proof of the original left side now belongs on the right, and a proof of the original right side belongs on the left.",
+    proofRoute "给出两个分支函数" "Give the two branch functions"
+      "`h.elim` 消去一个析取。`Or.inr` 和 `Or.inl` 分别告诉它收到每种证明后怎样构造结果。"
+      "`h.elim` consumes the disjunction. `Or.inr` and `Or.inl` say how to construct the result from each input." (steps% by
+        exact h.elim Or.inr Or.inl)
+  ]
   fixtures := {
     valid := #[
       "exact h.elim Or.inr Or.inl"

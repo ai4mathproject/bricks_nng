@@ -49,6 +49,11 @@ def level05 : Level where
     onError "workspace" "b 为零时可以化简加法。b 为后继时，假设会给出一个后继等于零的等式。" (some "text")
   ]
   conclusion := "两个自然数的和为零时，左加数一定为零。"
+  tacticExamples := #[
+    tacticStep "cases b with d" #["a + 0 = 0 → a = 0", "a + d.succ = 0 → a = 0"]
+      "第一个目标令 `b = 0`；第二个用 `d.succ` 代表 `b`。分类讨论时，每个分支只用该情形的条件。"
+      "In the first goal `b` is zero. In the second it is `d.succ`. Each case uses the assumptions for that constructor."
+  ]
   fixtures := {
     invalid := #["skip", "rfl"]
   }

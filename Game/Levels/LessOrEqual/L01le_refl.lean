@@ -37,6 +37,20 @@ def level01 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "取 d = 0 就有 x = x + d，所以每个自然数都满足 x ≤ x。"
+  tacticExamples := #[
+    tacticStep "use 0" #["x = x + 0"]
+      "`x ≤ x` 要求存在一个差值。选好 `0` 之后，留下的是关于这个见证的等式。"
+      "The order relation asks for a difference. After selecting zero, you only have to prove the equation for that witness."
+  ]
+  solutions := #[
+    proofRoute "先选见证" "Choose the witness first"
+      "`use 0` 给出了差值。新的目标是 `x = x + 0`。"
+      "`use 0` chooses the difference and leaves the equation `x = x + 0`.",
+    proofRoute "直接构造存在证明" "Give the entire existence proof"
+      "尖括号把见证 `0` 和证明放在一起。`add_zero x` 的方向与所需的等式相反，所以取 `.symm`。"
+      "The pair contains the witness `0` and its evidence. Reverse `add_zero x` with `.symm` to supply the required equation." (steps% by
+        exact ⟨0, (add_zero x).symm⟩)
+  ]
   fixtures := {
     valid := #[
       "exact ⟨0, (add_zero x).symm⟩"

@@ -36,6 +36,21 @@ def level07 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "若两个后继相等，它们的前驱就相等。因此不同自然数的后继也一定不同。"
+  tacticExamples := #[
+    tacticStep "contrapose h" #["m = n"]
+      "新的假设给出后继相等。新的目标是原来的两个数相等，可以尝试后继的单射性。"
+      "The new hypothesis equates the successors. The new target equates their inputs, suggesting injectivity."
+  ]
+  solutions := #[
+    proofRoute "证明逆否命题" "Prove the contrapositive"
+      "后继相等能推出原数相等，正好是 `succ_inj` 给出的方向。"
+      "Equality of successors implies equality of their inputs, exactly the direction of `succ_inj`.",
+    proofRoute "直接从相等推出矛盾" "Derive a contradiction directly"
+      "引入一个后继相等的证明，把它交给 `succ_inj`。所得 `m = n` 与 `h` 冲突。"
+      "Assume equality of successors and pass it to `succ_inj`. The resulting `m = n` contradicts `h`." (steps% by
+        intro he
+        exact h (succ_inj m n he))
+  ]
   fixtures := {
     valid := #[
       "intro he\nexact h (succ_inj m n he)"

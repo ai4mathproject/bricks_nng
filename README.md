@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [在线游戏](https://ai4mathproject.github.io/bricks_nng/) · [Lean4Bricks 引擎](https://github.com/ai4mathproject/lean4bricks)
 
-自然数游戏共 **9 个世界、79 关**。可以拼积木，也可以逐行或整段编写 Lean 证明。每次修改后，浏览器都会自动用 Lean 检查证明。本仓库维护题目、提示、可用积木和课程翻译。
+自然数游戏共 **84 关**，包括上游 9 个世界的 79 关和原创「证明工坊」5 关。可以拼积木，也可以逐行或整段编写 Lean 证明。工坊和部分原题通关后可展开「解法对照」，或点「另试一解」保留自己的证明重新尝试。每次修改后，浏览器都会自动用 Lean 检查证明。本仓库维护题目、提示、可用积木和课程翻译。
 
 | 世界 | 教程 | 加法 | 乘法 | 幂 | 蕴含 | 高级加法 | 不等式 | 高级乘法 | 算法 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ npm start
 
 ## 修改课程
 
-1. 在 [Game/Levels](Game/Levels) 中选择关卡。每关都是一个 Lean 文件。例如，[教程第 2 关](Game/Levels/Tutorial/L02rw.lean) 的 `challenge%` 写着待证命题和参考证明 `rw [h]`。`blocks` 决定能用哪些积木，`hints` 指定提示的时机和位置，`fixtures` 提供其他正确解法和应当失败的例子。
+1. 在 [Game/Levels](Game/Levels) 中选择关卡。每关都是一个 Lean 文件。例如，[教程第 2 关](Game/Levels/Tutorial/L02rw.lean) 的 `challenge%` 写着待证命题和参考证明 `rw [h]`。`blocks` 决定能用哪些积木，`hints` 指定提示的时机和位置，`solutions` 编写通关后的解法对照，`tacticExamples` 编写策略执行前后的目标。课程测试用浏览器同款 Lean 核验展示的每条证法和每个示例。
 2. 新增关卡时，将它导入所属的[世界](Game/Worlds)，并加入该世界的 `levels`。整个课程和世界先修关系从 [Game/Course.lean](Game/Course.lean) 汇总。修改已有题目时保留关卡 ID，以便玩家继续使用旧网址和草稿。
 3. [Game/Library.lean](Game/Library.lean) 声明定理、定义、首次出现的位置和各关的可用清单。[Game/Readings.lean](Game/Readings.lean) 编写数学概念讲解。[Game/Environment.lean](Game/Environment.lean) 组织各关的 Lean 环境，也可以用 `Env.theoremFrom` 在后续关卡中引用前一关的参考证明。原作的译文与校订文本保存在[翻译目录](i18n/courses/)。
 4. `npm run course:build` 用 Lean 生成网页所需的课程数据。下面两项检查会自动先导出课程。第一项核对顺序、积木和译本，第二项在各关的真实环境里用浏览器同款 Wasm 核验全部参考解、反例和归纳示例。

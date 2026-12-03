@@ -40,6 +40,20 @@ def level02 : Level where
     onError "workspace" "用 add_comm 移动公共加数时，留意传给定理的第一个参数。" (some "text")
   ]
   conclusion := "借助加法交换律，公共的左加数和公共的右加数都可以消去。"
+  solutions := #[
+    proofRoute "改写整个蕴含" "Rewrite before introducing the premise"
+      "先把公共的左加数换到右边，再对输入的等式使用右消去律。"
+      "Move the common left summand to the right while the premise is still in the goal. Then use right cancellation.",
+    proofRoute "先确定要用的消去律" "Choose the cancellation rule first"
+      "`apply` 把问题换成右消去律的前提。`calc` 用两次交换把假设接到这个新目标的两端。"
+      "Applying right cancellation exposes its required premise. Two commutations put the given equality between the required endpoints." (steps% by
+        intro h
+        apply add_right_cancel a b n
+        calc
+          a + n = n + a := add_comm a n
+          _ = n + b := h
+          _ = b + n := add_comm n b)
+  ]
   fixtures := {
     invalid := #["skip", "rfl"]
   }

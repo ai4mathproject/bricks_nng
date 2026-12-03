@@ -619,6 +619,14 @@ def library : Library where
       ] }
   ]
   definitions := #[
+    { id := "conjunction", label := "∧ · And", signature := "And (P Q : Prop) : Prop",
+      origin := "workshop-3", meaning := [
+        ("zh", "证明 P ∧ Q 需要一对证明。若 h : P ∧ Q，h.left 证明 P，h.right 证明 Q。"),
+        ("en", "A proof of P ∧ Q is a pair. For h : P ∧ Q, h.left proves P and h.right proves Q.")] },
+    { id := "conditional", label := "if · ite", signature := "@ite : {α : Sort u} → (p : Prop) → [Decidable p] → α → α → α",
+      origin := "workshop-5", meaning := [
+        ("zh", "当 p 成立时取 x，否则取 y。Decidable p 提供对这个条件的判定。"),
+        ("en", "Take x when p holds and y otherwise. Decidable p supplies the decision for this condition.")] },
     { id := "equality",
       label := "= · Eq",
       signature := "@Eq : {α : Sort u_1} → α → α → Prop",
@@ -797,6 +805,21 @@ def library : Library where
       ] }
   ]
   tactics := #[
+    { id := "calc", origin := "workshop-1", «example» := "calc\n  a = b := hab\n  _ = c := hbc",
+      meaning := [("zh", "把等式分成首尾相接的几段。每行写一个等式，用 := 给出这一段的证明。下一行的 _ 接着上一行的右端。"),
+        ("en", "Break the equality into links. Justify each link after :=. The next line starts with an underscore standing for the previous right endpoint.")] },
+    { id := "constructor", origin := "workshop-3", «example» := "constructor",
+      meaning := [("zh", "用构造子建立目标。对于 P ∧ Q，先留下 P，再留下 Q，需要分别证明。"),
+        ("en", "Build the goal with a constructor. For P ∧ Q this leaves two obligations in order, P and then Q.")] },
+    { id := "refine", origin := "workshop-3", «example» := "refine ⟨h.right, ?_⟩",
+      meaning := [("zh", "写出证明中已经知道的部分，用 ?_ 标出空位。Lean 根据目标推断每个空位的类型，仍需填写的空位成为新目标。"),
+        ("en", "Write the parts of a proof you know and mark a hole with ?_. Lean infers its type from the surrounding goal. Each unresolved hole becomes a new goal.")] },
+    { id := "if", origin := "workshop-5", «example» := "if hp : p then\n  simpa only [if_pos hp] using h\nelse\n  exact if_neg hp",
+      meaning := [("zh", "把两段证明写在条件的两个分支里。then 中 hp 证明 p，else 中 hp 证明 ¬p。每一段都要完成同一个原目标。"),
+        ("en", "Write a proof of the original goal in each arm. The name hp proves p in the then arm and its negation in the else arm. Both arms must finish.")] },
+    { id := "split", origin := "workshop-5", «example» := "split",
+      meaning := [("zh", "沿目标中已有的 if 或 match 拆成分支。每个分支中，条件式会化为该分支的结果。"),
+        ("en", "Split on an if or match already in the target. In each branch the expression reduces to its corresponding result.")] },
     { id := "rfl",
       meaning := [
         ("zh", "等号两边本来就是同一个式子时，用 rfl 即可证明。这用的是等号的自反性。"),
@@ -893,7 +916,7 @@ def library : Library where
         ("zh", "用 have 给中间结论取名。已有证明 t 时可写 have hp := t；要先证一个命题 P，可写 have hp : P，然后给出证明。"),
         ("en", "Name an intermediate fact for later steps. Write have hp := t to save existing evidence, or have hp : P and supply a proof of P.")
       ],
-      origin := "advanced-multiplication-6",
+      origin := "less-or-equal-6",
       «example» := "have hs := add_right_eq_self x (a + b) hb" },
     { id := "right",
       meaning := [
@@ -1004,6 +1027,11 @@ def library : Library where
       body := "grind" }
   ]
   levels := #[
+    {id := "workshop-1", definitions := #["numbers", "equality"]},
+    {id := "workshop-2", definitions := #["implication"]},
+    {id := "workshop-3", definitions := #["conjunction"]},
+    {id := "workshop-4", definitions := #["numbers", "addition", "exists", "equality"]},
+    {id := "workshop-5", definitions := #["numbers", "equality", "conditional"]},
     { id := "tutorial-1",
       theorems := #[],
       definitions := #["equality", "numbers", "zero", "successor", "addition", "multiplication"] },

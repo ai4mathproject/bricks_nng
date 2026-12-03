@@ -35,6 +35,11 @@ def level10 : Level where
     onError "workspace" "如果得到 1 = 0，把等式反过来，与上一关的哪条结论矛盾？" (some "text")
   ]
   conclusion := "不相等具有对称性，one_ne_zero 可以由 zero_ne_one 得到。"
+  tacticExamples := #[
+    tacticStep "symm" #["0 ≠ 1"]
+      "把不等式两边互换后，可以直接使用已证明的 `zero_ne_one`。"
+      "After swapping the sides of the disequality, the earlier result `zero_ne_one` fits directly."
+  ]
   fixtures := {
     valid := #[
       "exact Ne.symm zero_ne_one"

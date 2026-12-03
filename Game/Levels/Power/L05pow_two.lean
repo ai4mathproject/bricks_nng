@@ -43,6 +43,17 @@ def level05 : Level where
     onError "workspace" "用后继次幂规则展开一次，式子里就会出现一次幂。" (some "text")
   ]
   conclusion := "pow_two 给出了平方的乘法写法 a * a。"
+  solutions := #[
+    proofRoute "按定义展开平方" "Unfold the square"
+      "把指数 2 写成 1 的后继。`pow_succ` 展开一层幂，`pow_one` 收尾。"
+      "Write two as the successor of one. Unfold one power with `pow_succ`, then use `pow_one`.",
+    proofRoute "写出中间的乘积" "Display the intermediate product"
+      "中间点选 `a ^ 1 * a`。第二段把 `pow_one a` 两边都乘以 `a`，所以只需要改第一个因子。"
+      "Use `a ^ 1 * a` as the middle expression. For the last link, multiply both sides of `pow_one a` on the right by `a`." (steps% by
+        calc
+          a ^ 2 = a ^ 1 * a := pow_succ a 1
+          _ = a * a := congrArg (fun t : ℕ => t * a) (pow_one a))
+  ]
   fixtures := {
     invalid := #["skip", "rfl"]
   }

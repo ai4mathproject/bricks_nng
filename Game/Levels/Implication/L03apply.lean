@@ -31,6 +31,25 @@ def level03 : Level where
     onError "workspace" "箭头的左边是前提，右边是从前提能推出的结论。" (some "text")
   ]
   conclusion := "若 h1 证明了 h2 所需的前提，h2 h1 就是其结论的证明。"
+  tacticExamples := #[
+    tacticStep "apply h2" #["x = 37"]
+      "从 `y = 42` 倒推，缺的是 `h2` 的输入。注意这里变化的是目标。"
+      "Working back from `y = 42` leaves the input of `h2` to prove. It is the target that changes."
+  ]
+  solutions := #[
+    proofRoute "从已知条件正推" "Work forward"
+      "把 `h2` 用在 `h1` 上后，`h1` 的类型变成 `y = 42`。目标此时已有证明。"
+      "Apply `h2` to the assumption `h1`. Now `h1` has type `y = 42`, precisely the goal.",
+    proofRoute "从目标倒推" "Work backwards"
+      "`apply h2` 识别出它的结论是 `y = 42`，留下前提 `x = 37` 让你证明。"
+      "`apply h2` matches its conclusion to `y = 42`. The remaining obligation is its input, `x = 37`." (steps% by
+        apply h2
+        exact h1),
+    proofRoute "直接给出函数值" "Give the function application"
+      "`h2` 接受一个 `x = 37` 的证明。把 `h1` 作为参数就得到整个证明。"
+      "`h2` accepts evidence for `x = 37`. Passing `h1` as its argument constructs the whole proof." (steps% by
+        exact h2 h1)
+  ]
   fixtures := {
     valid := #[
       "exact h2 h1"

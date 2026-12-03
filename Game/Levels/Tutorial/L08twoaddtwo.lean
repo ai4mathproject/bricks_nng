@@ -55,6 +55,11 @@ def level08 : Level where
     onError "stage" "如果左边还含有加法，看一看右加数能否写成零或后继。"
   ]
   conclusion := "用零、后继和加法的定义就算出了 2 + 2。接下来会用归纳法证明对任意自然数都成立的等式。"
+  tacticExamples := #[
+    tacticStep "nth_rewrite 2 [two_eq_succ_one]" #["2 + succ 1 = 4"]
+      "从 1 开始数匹配的位置。第 2 个 `2` 是右加数，只有它变成 `succ 1`。"
+      "Count matching occurrences from one. The second `2` is the right addend, so only it becomes `succ 1`."
+  ]
   fixtures := {
     valid := #[
       "nth_rewrite 2 [two_eq_succ_one]\nrw [add_succ, one_eq_succ_zero, add_succ, add_zero, ← three_eq_succ_two, ← four_eq_succ_three]\nrfl"

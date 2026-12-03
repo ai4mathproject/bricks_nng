@@ -31,6 +31,11 @@ def level06 : Level where
     onError "workspace" "读出箭头两边的命题，看看前提能否直接用作结论。" (some "text")
   ]
   conclusion := "用 intro 引入的假设只在当前证明分支中有效。"
+  tacticExamples := #[
+    tacticStep "intro h" #["x = 37"]
+      "目标中箭头左边的命题进入假设栏，名字是 `h`。箭头右边成为新目标。"
+      "The premise moves into the context under the name `h`. The conclusion of the implication becomes the target."
+  ]
   fixtures := {
     invalid := #["skip", "rfl"]
   }

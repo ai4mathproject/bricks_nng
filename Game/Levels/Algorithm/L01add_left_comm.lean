@@ -34,6 +34,18 @@ def level01 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "这条规则 add_left_comm 可以交换前两个加数，同时保留后面的和。"
+  solutions := #[
+    proofRoute "移动括号再交换" "Regroup and swap"
+      "先把 `a` 和 `b` 括在一起，再交换它们。最后移动括号恢复目标的形状。"
+      "Regroup to put `a` and `b` together, swap them, then restore the final parentheses.",
+    proofRoute "把整个和移到左端" "Move the entire sum to the left"
+      "先把 b + c 整体换到左边。此时右交换律可以交换末尾的 c 和 a，最后用结合律收拢括号。"
+      "Move the sum b + c to the left as a unit. Right commutativity exchanges the last two terms, then associativity finishes the chain." (steps% by
+        calc
+          a + (b + c) = (b + c) + a := add_comm _ _
+          _ = (b + a) + c := add_right_comm b c a
+          _ = b + (a + c) := add_assoc b a c)
+  ]
   fixtures := {
     invalid := #["skip", "exact True.intro"]
   }

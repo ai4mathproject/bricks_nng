@@ -36,6 +36,26 @@ def level08 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "两个自然数的积为零时，至少有一个因数为零。这个性质称为“没有零因子”。"
+  tacticExamples := #[
+    tacticStep "by_cases ha : a = 0" #["a = 0 ∨ b = 0", "a = 0 ∨ b = 0"]
+      "两个分支的目标相同，假设分别多出 `ha : a = 0` 和 `ha : ¬ a = 0`。"
+      "Both branches have the same target, with either `ha : a = 0` or `ha : ¬ a = 0` added to the context."
+  ]
+  solutions := #[
+    proofRoute "用非零乘积定理" "Use the nonzero product theorem"
+      "`mul_ne_zero` 说明两个因子均非零时积也非零。`tauto` 用它与已知的零乘积排除这种情况。"
+      "`mul_ne_zero` rules out two nonzero factors when the product is zero. The course tactic `tauto` combines that implication with the hypothesis.",
+    proofRoute "逐个检查因子" "Inspect each factor"
+      "先讨论 `a = 0`，再讨论 `b = 0`。两个因子均非零的最后一个分支与假设矛盾。"
+      "Split first on `a = 0` and then on `b = 0`. In the last branch both factors are nonzero, contradicting the hypothesis." (steps% by
+        by_cases ha : a = 0
+        left
+        exact ha
+        by_cases hb : b = 0
+        right
+        exact hb
+        exact False.elim (mul_ne_zero a b ha hb h))
+  ]
   fixtures := {
     valid := #[
       "by_cases ha : a = 0\nleft\nexact ha\nby_cases hb : b = 0\nright\nexact hb\nexact False.elim (mul_ne_zero a b ha hb h)"

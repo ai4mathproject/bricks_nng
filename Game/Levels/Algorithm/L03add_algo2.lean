@@ -34,6 +34,11 @@ def level03 : Level where
     onError "workspace" "回到出错的那一步，比较当前目标和你使用的定理。需要的假设是否已经有了？"
   ]
   conclusion := "给 simp 提供合适的结合律和交换律，就能自动整理这个八项和。"
+  tacticExamples := #[
+    tacticStep "simp [add_left_comm, add_comm]" #[]
+      "交换与左交换配合已登记的结合律，化简器把两边的加数排成相同的顺序。"
+      "Commutativity, left commutativity, and the registered associativity rule put the addends on both sides in the same order."
+  ]
   fixtures := {
     invalid := #["skip", "exact True.intro"]
   }

@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Play](https://ai4mathproject.github.io/bricks_nng/) · [Lean4Bricks engine](https://github.com/ai4mathproject/lean4bricks)
 
-This repository contains all **79 exercises in the nine published worlds** of the Natural Number Game. Write proofs with blocks, line by line, or in a Lean code editor. A pinned Lean4Bricks engine checks the proofs in a WebAssembly worker on the player's own device.
+The game contains **84 exercises**. The nine upstream worlds retain all 79 published levels, and an original Proof Workshop adds five bilingual exercises. After solving selected levels, compare worked proofs or save your proof and try another. Write proofs with blocks, line by line, or in a Lean code editor. A pinned Lean4Bricks engine checks the proofs in a WebAssembly worker on the player's own device.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open [the local game](http://127.0.0.1:4176/). The initial build fetches and ver
 
 ## Author a level
 
-Each of the [79 levels](Game/Levels) is a Lean module. For example, [Tutorial 2](Game/Levels/Tutorial/L02rw.lean) uses `challenge%` to declare the theorem and its reference proof. Edit `blocks` for the palette and `hints` for the teaching prompts. `fixtures.valid` supplies alternative proofs. Keep the ID when revising a level to preserve its link and saved progress.
+Each of the [84 levels](Game/Levels) is a Lean module. For example, [Tutorial 2](Game/Levels/Tutorial/L02rw.lean) uses `challenge%` to declare the theorem and its reference proof. Edit `blocks` for the palette and `hints` for the teaching prompts. Use `solutions` for named alternative proofs and `tacticExamples` for checked before-and-after examples. Keep the ID when revising a level to preserve its link and saved progress.
 
 Register a new module in its [world](Game/Worlds), then include the world in [Game/Course.lean](Game/Course.lean). [Game/Library.lean](Game/Library.lean) declares which definitions and theorems each level offers. The [environment](Game/Environment.lean) can reuse an earlier level's proof as a named theorem. The [readings](Game/Readings.lean) supply the mathematical introductions.
 

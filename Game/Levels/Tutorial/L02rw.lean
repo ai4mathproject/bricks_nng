@@ -41,6 +41,20 @@ def level02 : Level where
     onError "workspace" "看一看要替换的是 y 还是 x + 7，再决定使用 h 的方向。"
   ]
   conclusion := "用 h 改写后，等号两边完全相同。这一关的 rw 会自动完成证明。"
+  tacticExamples := #[
+    tacticStep "rw [h]" #[]
+      "`h` 给出的替换只改变左边的 `y`。两边相同后，这一关的 `rw` 自动收尾。"
+      "The replacement supplied by `h` changes the `y` on the left. Here `rw` closes the resulting reflexive goal."
+  ]
+  solutions := #[
+    proofRoute "改写乘积" "Rewrite inside the product"
+      "用 `h` 把左边的 `y` 换成 `x + 7`。两边都是 `2 * (x + 7)`，这一关的 `rw` 就关掉了目标。"
+      "With `h`, the left operand after the multiplication sign becomes `x + 7`. Both sides are the same and this level’s `rw` closes the goal.",
+    proofRoute "对等式两边做同一件事" "Apply the same function"
+      "把 `n ↦ 2 * n` 作用在 `h` 两边。`congrArg` 给出的正好是题目要证的等式。"
+      "Apply the function that multiplies by two to each side of `h`. The equality produced by `congrArg` is exactly the goal." (steps% by
+        exact congrArg (fun n : ℕ => 2 * n) h)
+  ]
   fixtures := {
     valid := #[
       "exact congrArg (fun n : ℕ => 2 * n) h"

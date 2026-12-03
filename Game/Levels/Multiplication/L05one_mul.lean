@@ -47,6 +47,15 @@ def level05 : Level where
     onError "workspace" "回到这一步之前，看看当时要证的是什么。如果正在改写，检查规则要替换的那一边是否出现在目标里。" (some "text")
   ]
   conclusion := "先交换因数就能使用 mul_one，从而得到 one_mul。"
+  solutions := #[
+    proofRoute "在目标里换序" "Swap the factors in the goal"
+      "`mul_comm` 把 `1` 移到右边，就能用已经证明的 `mul_one`。"
+      "`mul_comm` puts the one on the right, where `mul_one` applies.",
+    proofRoute "连接两个等式" "Join two equalities"
+      "第一段从 `1 * m` 到 `m * 1`，第二段从 `m * 1` 到 `m`。`.trans` 连接它们。"
+      "The first equality connects `1 * m` to `m * 1`. The second connects `m * 1` to `m`. The method `.trans` joins them." (steps% by
+        exact (mul_comm 1 m).trans (mul_one m))
+  ]
   fixtures := {
     valid := #[
       "exact (mul_comm 1 m).trans (mul_one m)"

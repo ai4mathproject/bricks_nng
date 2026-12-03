@@ -9,8 +9,19 @@ def choice (value : String) (label : String := value) : Choice := {value, label}
 def help (anchor text : String) (kind : Option String := none) : Hint :=
   {trigger := some "help", anchor := some anchor, text, kind}
 
+def hintAfter (source text : String) : Hint :=
+  {trigger := some "help", anchor := some "stage", text, sourcePrefix := some source}
+
 def onError (anchor text : String) (kind : Option String := none) : Hint :=
   {trigger := some "error", anchor := some anchor, text, kind}
+
+def bilingual (zh en : String) : List (String × String) := [("zh", zh), ("en", en)]
+
+def proofRoute (zhTitle enTitle zhNote enNote : String) (proof : Option String := none) : Solution :=
+  {title := bilingual zhTitle enTitle, note := bilingual zhNote enNote, proof}
+
+def tacticStep (command : String) (targets : Array String) (zh en : String) : TacticExample :=
+  {command, targets, note := bilingual zh en}
 
 namespace Bricks
 

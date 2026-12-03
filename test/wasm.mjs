@@ -22,6 +22,13 @@ try {
       assert.deepEqual(example.goalStates,initialCases,level.id + ': ' + command);
       count++;
     }
+    for (const example of level.tacticExamples || []) {
+      const step = await check(level, example.command);
+      assert.equal(step.ok, example.targets.length === 0, level.id + ': ' + example.command);
+      if (example.targets.length) assert.ok(step.incomplete, level.id + ': ' + example.command);
+      assert.deepEqual(step.goalStates.map(g => g.target), example.targets, level.id + ': ' + example.command);
+      count++;
+    }
     for (const [kind, samples] of Object.entries(level.fixtures)) for (const source of samples) {
       const judged = await check(level,source);
       assert.equal(judged.ok,kind === 'valid',level.id + ' ' + source + '\n' + JSON.stringify(judged.diagnostics));
