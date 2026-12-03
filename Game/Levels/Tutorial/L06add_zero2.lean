@@ -14,7 +14,7 @@ def level06 : Level where
     rw [add_zero b]
     rfl
   context := #["a b c : ℕ", "add_zero n : n + 0 = n"]
-  intro := "上一关可以先改写 b + 0。这次试试先改写 c + 0。既可以指定定理的参数，也可以从匹配列表中选位置。"
+  intro := "上一关可以先改写 b + 0。这次试试先改写 c + 0。给定理 add_zero 指定参数 c。"
   studyQuestion := [
     ("zh", "add_zero 的参数是要与零相加的数。想先改写 c + 0，应当填哪个数？"),
     ("en", "To remove the zero after c first, which number should you give to add_zero?")
@@ -29,7 +29,7 @@ def level06 : Level where
     ]
   ]
   hints := #[
-    help "toolbox" "在匹配列表中找 c + 0 → c，也可以在代码里给 add_zero 传入 c。",
+    help "toolbox" "选择 add_zero c，将 c + 0 改写为 c。",
     help "workspace" "改写 c + 0 后，比较两边，找出剩下的差别。",
     onError "stage" "目标中出现了 b + 0 和 c + 0。核对你指定的加数是否与要改写的位置一致。"
   ]

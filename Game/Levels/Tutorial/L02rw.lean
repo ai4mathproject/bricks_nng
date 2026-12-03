@@ -33,7 +33,7 @@ def level02 : Level where
   completedDraftUpdates := [("rw [h]\nrfl", "rw [h]")]
   blocks := #[
     Bricks.reflexivity,
-    Bricks.rewriteRule #[choice "h" "h · y = x + 7"]
+    Bricks.rewriteRule #[choice "h", choice "← h"]
   ]
   hints := #[
     help "stage" "目标左边含有 y。找一条左边正好是 y 的已知等式。",

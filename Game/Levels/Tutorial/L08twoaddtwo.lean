@@ -33,7 +33,8 @@ def level08 : Level where
   ]
   blocks := #[
     Bricks.reflexivity,
-    {id := "rewrite-second-two", label := "改写指定位置", code := "nth_rewrite 2 [two_eq_succ_one]"},
+    {id := "rewrite-second-two", label := "改写指定位置", code := "nth_rewrite 2 [{arg}]",
+      args := some #[choice "two_eq_succ_one", choice "one_eq_succ_zero", choice "four_eq_succ_three", choice "← two_eq_succ_one", choice "← one_eq_succ_zero", choice "← four_eq_succ_three"]},
     Bricks.rewriteRule #[
       choice "add_succ" "a + succ b = succ (a + b)",
       choice "add_zero" "a + 0 = a",
@@ -48,7 +49,7 @@ def level08 : Level where
     ]
   ]
   hints := #[
-    help "toolbox" "选「改写指定位置」。这一关预设改写第 2 处。",
+    help "toolbox" "用「改写指定位置」选择 two_eq_succ_one，再选第 2 处。",
     help "workspace" "右加数写成后继后，使用 add_succ，看看里面又出现了哪道加法。",
     help "stage" "把两边都写成后继的形式，再比较里面的数。",
     onError "stage" "如果左边还含有加法，看一看右加数能否写成零或后继。"
